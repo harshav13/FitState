@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Special+Gothic+Expanded+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+body {
+  background-color: #131313;
+  color: #e8e8e8;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  height: 100dvh;
+}
+
+#root {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  max-width: 430px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Scroll picker */
+.picker-column {
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  height: 180px;
+  position: relative;
+}
+.picker-column::-webkit-scrollbar { display: none; }
+.picker-item {
+  scroll-snap-align: center;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 48px;
+  color: #3a3a3a;
+  transition: color 0.15s, transform 0.15s;
+  cursor: pointer;
+  user-select: none;
+}
+.picker-item.active {
+  color: #f3ebcf;
+  transform: scale(1.1);
+}
+.picker-item.near {
+  color: #6a6a6a;
+  transform: scale(0.95);
+}
+
+/* Progress breadcrumb */
+.step-badge {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.step-badge.active { background: #dc5710; color: #fff; }
+.step-badge.rest { background: #2a2a2a; color: #888; }
+.step-badge.done { background: #1e1e1e; color: #555; }
+
+/* Circular progress ring */
+.progress-ring { transform: rotate(-90deg); }
+
+/* Glow effects */
+.glow-orange {
+  box-shadow: 0 0 30px rgba(220, 87, 16, 0.4), 0 0 60px rgba(220, 87, 16, 0.2);
+}
+.text-glow {
+  text-shadow: 0 0 20px rgba(220, 87, 16, 0.6);
+}
+
+@layer utilities {
+  .font-doto { font-family: 'Doto', monospace; }
+  .font-gothic { font-family: 'Special Gothic Expanded One', sans-serif; }
+}
