@@ -1,23 +1,19 @@
+import { Howl } from 'howler'
 
+const tickSound = new Howl({
+  src: ['/duration-sound.mp3'],
+  volume: 0.3,
+  html5: false, // Use Web Audio API for ultra-low latency click sounds
+})
 
-// Generate sounds programmatically via AudioContext
 function createAudioContext() {
   return new (window.AudioContext || (window as any).webkitAudioContext)()
 }
 
 export function playTick() {
   try {
-    const ctx = createAudioContext()
-    const osc = ctx.createOscillator()
-    const gain = ctx.createGain()
-    osc.connect(gain)
-    gain.connect(ctx.destination)
-    osc.frequency.value = 1200
-    osc.type = 'sine'
-    gain.gain.setValueAtTime(0.15, ctx.currentTime)
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05)
-    osc.start(ctx.currentTime)
-    osc.stop(ctx.currentTime + 0.05)
+    tickSound.stop()
+    tickSound.play()
   } catch {}
 }
 

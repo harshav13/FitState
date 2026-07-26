@@ -7,9 +7,10 @@ interface Props {
   max: number
   onChange: (v: number) => void
   pad?: number
+  className?: string
 }
 
-export default function ScrollPicker({ value, min, max, onChange, pad = 2 }: Props) {
+export default function ScrollPicker({ value, min, max, onChange, pad = 2, className = 'w-[80px]' }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const lastValueRef = useRef(value)
   const isScrollingRef = useRef(false)
@@ -49,7 +50,7 @@ export default function ScrollPicker({ value, min, max, onChange, pad = 2 }: Pro
       timeout = setTimeout(() => {
         isScrollingRef.current = false
         scrollToValue(newVal, true)
-      }, 80)
+      }, 150)
     }
 
     el.addEventListener('scroll', onScroll, { passive: true })
@@ -62,7 +63,7 @@ export default function ScrollPicker({ value, min, max, onChange, pad = 2 }: Pro
   return (
     <div
       ref={containerRef}
-      className="picker-column w-[72px]"
+      className={`picker-column ${className}`}
       style={{ height: `${ITEM_H * 3}px` }}
     >
       {/* padding top/bottom so first/last items can center */}
