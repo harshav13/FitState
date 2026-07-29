@@ -17,6 +17,7 @@ interface WorkoutState {
   isRunning: boolean
   isComplete: boolean
   setConfig: (c: WorkoutConfig) => void
+  addSets: (num: number) => void
   tick: () => void
   togglePause: () => void
   reset: () => void
@@ -32,6 +33,10 @@ export const useWorkoutStore = create<WorkoutState>((set, get) => ({
   isComplete: false,
 
   setConfig: (c) => set({ config: c, timeLeft: c.setDuration, currentSet: 1, phase: 'set', isComplete: false }),
+
+  addSets: (num) => set((s) => ({
+    config: { ...s.config, sets: s.config.sets + num }
+  })),
 
   start: () => {
     const { config } = get()

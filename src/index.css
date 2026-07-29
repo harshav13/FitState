@@ -1,6 +1,49 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Special+Gothic+Expanded+One&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Doto:wght@100..900&display=swap');
 
+:root {
+  /* Base Colors - Black (from design-tokens.json) */
+  --base-black-00: #0a0a0a;
+  --base-black-01: #131313;
+  --base-black-02: #2b2b2b;
+  --base-black-03: #4a4a4a;
+  --base-black-04: #696969;
+  --base-black-05: #878787;
+  --base-black-06: #a6a6a6;
+  --base-black-07: #c4c4c4;
+  --base-black-08: #dedede;
+  --base-black-09: #ededed;
+  --base-black-10: #f7f7f7;
+
+  /* Base Colors - Creame (from design-tokens.json) */
+  --base-cream-01: #1d1807;
+  --base-cream-02: #564715;
+  --base-cream-03: #7e6920;
+  --base-cream-04: #a78b2a;
+  --base-cream-05: #cdac37;
+  --base-cream-06: #d9c068;
+  --base-cream-07: #e5d499;
+  --base-cream-08: #f0e5c2;
+  --base-cream-09: #f6f0da;
+  --base-cream-10: #faf7eb;
+
+  /* Font Families (from design-tokens.json) */
+  --font-primary: "Special Gothic Expanded One", sans-serif;
+  --font-secondary: "Doto", monospace;
+
+  /* Semantic Colors linked to Base Colors */
+  --color-bg-app: var(--base-black-01);
+  --color-bg-container: var(--base-black-00);
+  --color-bg-surface: var(--base-black-02);
+  --color-bg-control: var(--base-black-03);
+  --color-text-primary: var(--base-cream-08);
+  --color-text-secondary: var(--base-black-09);
+  --color-text-muted: var(--base-black-05);
+
+  /* Gradients & Shadows */
+  --gradient-accent: linear-gradient(270deg, #A21617 0%, #DC5710 100%);
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,8 +51,8 @@
 * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 
 body {
-  background-color: #131313;
-  color: #e8e8e8;
+  background-color: var(--color-bg-app);
+  color: var(--color-text-secondary);
   font-family: 'Inter', sans-serif;
   overflow: hidden;
   height: 100dvh;
@@ -28,7 +71,6 @@ body {
 /* Scroll picker */
 .picker-column {
   overflow-y: scroll;
-  /* scroll-snap-type: y mandatory; - disabled to allow smooth momentum scroll */
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   height: 180px;
@@ -36,23 +78,22 @@ body {
 }
 .picker-column::-webkit-scrollbar { display: none; }
 .picker-item {
-  /* scroll-snap-align: center; - disabled to allow smooth momentum scroll */
   height: 60px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Special Gothic Expanded One', sans-serif;
+  font-family: var(--font-primary);
   font-size: 48px;
-  color: #878787; /* Black-05 */
+  color: var(--color-text-muted);
   transition: color 0.15s, transform 0.15s;
   cursor: pointer;
   user-select: none;
 }
 .picker-item.active {
-  color: #F0E5C2; /* Creame-08 */
+  color: var(--color-text-primary);
 }
 .picker-item.near {
-  color: #878787;
+  color: var(--color-text-muted);
   opacity: 0.5;
 }
 
@@ -62,16 +103,16 @@ body {
   width: 100px;
   height: 32px;
   border-radius: 0px; /* sharp corners */
-  background-color: #0A0A0A; /* dark background track */
+  background-color: var(--color-bg-container);
   border: 1px solid rgba(255, 255, 255, 0.03);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Doto', monospace;
+  font-family: var(--font-secondary);
   font-weight: 800;
   font-size: 14px;
-  color: #878787; /* Black-05 */
+  color: var(--color-text-muted);
   user-select: none;
 }
 .progress-badge-fill {
@@ -79,7 +120,7 @@ body {
   left: 0;
   top: 0;
   bottom: 0;
-  background: linear-gradient(270deg, #A21617 0%, #DC5710 100%);
+  background: var(--gradient-accent);
   z-index: 1;
 }
 .progress-badge-text {
@@ -88,15 +129,17 @@ body {
   transition: color 0.2s;
 }
 .progress-badge.active .progress-badge-text {
-  color: #EDEDED; /* Black-09 */
+  color: var(--color-text-secondary);
 }
 .progress-badge.done {
-  background-color: #0A0A0A;
-  color: #4A4A4A; /* Black-03 */
+  background-color: var(--color-bg-container);
+  color: var(--color-bg-control);
 }
 
 /* Circular progress ring */
 .progress-ring { transform: rotate(-90deg); }
+.progress-ring-circle {
+}
 
 /* Glow effects */
 .glow-orange {
@@ -107,8 +150,8 @@ body {
 }
 
 @layer utilities {
-  .font-doto { font-family: 'Doto', monospace; }
-  .font-gothic { font-family: 'Special Gothic Expanded One', sans-serif; }
+  .font-doto { font-family: var(--font-secondary); }
+  .font-gothic { font-family: var(--font-primary); }
 }
 
 /* Design System Components */
@@ -120,10 +163,10 @@ body {
   justify-content: center;
   gap: 12px;
   border-radius: 0px;
-  font-family: 'Special Gothic Expanded One', sans-serif;
+  font-family: var(--font-primary);
   font-size: 18px;
-  color: #F0E5C2;
-  background: linear-gradient(270deg, #A21617 0%, #DC5710 100%);
+  color: var(--color-text-primary);
+  background: var(--gradient-accent);
   position: relative;
   overflow: hidden;
   transition: transform 0.1s ease;
@@ -161,9 +204,21 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2' numOctaves='3' stitchTiles='stitch' result='noise'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0 0 0 0' in='noise'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
 }
 
+.bg-gradient-accent {
+  background: var(--gradient-accent);
+}
+
+.rest-orb-glow {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #e8612a 0%, #c03015 40%, #7a1010 75%, var(--color-bg-app) 100%);
+  box-shadow: 0 0 60px rgba(220, 87, 16, 0.3), 0 0 120px rgba(162, 22, 23, 0.15);
+}
+
 .label-doto {
-  font-family: 'Doto', monospace;
-  color: #EDEDED;
+  font-family: var(--font-secondary);
+  color: var(--color-text-secondary);
   font-size: 14px;
   font-weight: 900;
 }
@@ -171,7 +226,7 @@ body {
 .input-container {
   width: 350px;
   height: 47px;
-  background-color: #0A0A0A;
+  background-color: var(--color-bg-container);
   border-radius: 0;
   display: flex;
   align-items: center;
@@ -181,15 +236,11 @@ body {
   transition: border-color 0.2s ease;
 }
 
-.input-container:focus-within {
-  border-color: rgba(220, 87, 16, 0.4);
-}
-
 .duration-picker-container {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #0A0A0A;
+  background-color: var(--color-bg-container);
   border-radius: 0;
   height: 101px;
   width: 100%;
@@ -204,7 +255,7 @@ body {
 }
 
 .total-time-container {
-  background-color: #0A0A0A;
+  background-color: var(--color-bg-container);
   width: 100%;
   height: 75px;
   border-radius: 0;
@@ -221,4 +272,5 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
 

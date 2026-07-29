@@ -4,20 +4,20 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        doto: ['"Doto"', 'monospace'],
-        gothic: ['"Special Gothic Expanded One"', 'sans-serif'],
+        doto: ['var(--font-secondary)', 'monospace'],
+        gothic: ['var(--font-primary)', 'sans-serif'],
         inter: ['Inter', 'sans-serif'],
       },
       colors: {
-        bg: '#131313',
-        surface: '#1c1c1c',
-        'surface-2': '#242424',
+        bg: 'var(--color-bg-app)',
+        container: 'var(--color-bg-container)',
+        surface: 'var(--color-bg-surface)',
+        control: 'var(--color-bg-control)',
         'orange-fire': '#dc5710',
         'red-deep': '#a21617',
-        'cream': '#f3ebcf',
-        'muted': '#636363',
-        'text-primary': '#e8e8e8',
-        'text-secondary': '#9a9a9a',
+        'text-primary': 'var(--color-text-primary)',
+        'text-secondary': 'var(--color-text-secondary)',
+        muted: 'var(--color-text-muted)',
       },
       animation: {
         'blob': 'blob 8s ease-in-out infinite',

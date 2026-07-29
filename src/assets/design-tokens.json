@@ -1,0 +1,184 @@
+/* Design Tokens Exporter v1.0.0
+ * Generated: 2026-07-27T17:14:48.344Z
+ * https://figma.com/plugin
+ */
+
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "$generatedBy": "Design Tokens Exporter v1.0.0",
+  "$generatedAt": "2026-07-27T17:14:48.344Z",
+  "tokens": {
+    "basecoloursblackblack-00": {
+      "value": "#0a0a0a",
+      "type": "color"
+    },
+    "basecoloursblackblack-01": {
+      "value": "#131313",
+      "type": "color"
+    },
+    "basecoloursblackblack-02": {
+      "value": "#2b2b2b",
+      "type": "color"
+    },
+    "basecoloursblackblack-03": {
+      "value": "#4a4a4a",
+      "type": "color"
+    },
+    "basecoloursblackblack-04": {
+      "value": "#696969",
+      "type": "color"
+    },
+    "basecoloursblackblack-05": {
+      "value": "#878787",
+      "type": "color"
+    },
+    "basecoloursblackblack-06": {
+      "value": "#a6a6a6",
+      "type": "color"
+    },
+    "basecoloursblackblack-07": {
+      "value": "#c4c4c4",
+      "type": "color"
+    },
+    "basecoloursblackblack-08": {
+      "value": "#dedede",
+      "type": "color"
+    },
+    "basecoloursblackblack-09": {
+      "value": "#ededed",
+      "type": "color"
+    },
+    "basecoloursblackblack-10": {
+      "value": "#f7f7f7",
+      "type": "color"
+    },
+    "basecolourscreamecreame-01": {
+      "value": "#1d1807",
+      "type": "color"
+    },
+    "basecolourscreamecreame-02": {
+      "value": "#564715",
+      "type": "color"
+    },
+    "basecolourscreamecreame-03": {
+      "value": "#7e6920",
+      "type": "color"
+    },
+    "basecolourscreamecreame-04": {
+      "value": "#a78b2a",
+      "type": "color"
+    },
+    "basecolourscreamecreame-05": {
+      "value": "#cdac37",
+      "type": "color"
+    },
+    "basecolourscreamecreame-06": {
+      "value": "#d9c068",
+      "type": "color"
+    },
+    "basecolourscreamecreame-07": {
+      "value": "#e5d499",
+      "type": "color"
+    },
+    "basecolourscreamecreame-08": {
+      "value": "#f0e5c2",
+      "type": "color"
+    },
+    "basecolourscreamecreame-09": {
+      "value": "#f6f0da",
+      "type": "color"
+    },
+    "basecolourscreamecreame-10": {
+      "value": "#faf7eb",
+      "type": "color"
+    },
+    "basenumbers0": {
+      "value": 0,
+      "type": "number"
+    },
+    "basenumbers10": {
+      "value": 10,
+      "type": "number"
+    },
+    "basenumbers12": {
+      "value": 12,
+      "type": "number"
+    },
+    "basenumbers14": {
+      "value": 14,
+      "type": "number"
+    },
+    "basenumbers16": {
+      "value": 16,
+      "type": "number"
+    },
+    "basenumbers18": {
+      "value": 18,
+      "type": "number"
+    },
+    "basenumbers2": {
+      "value": 2,
+      "type": "number"
+    },
+    "basenumbers20": {
+      "value": 20,
+      "type": "number"
+    },
+    "basenumbers24": {
+      "value": 24,
+      "type": "number"
+    },
+    "basenumbers28": {
+      "value": 28,
+      "type": "number"
+    },
+    "basenumbers32": {
+      "value": 32,
+      "type": "number"
+    },
+    "basenumbers36": {
+      "value": 36,
+      "type": "number"
+    },
+    "basenumbers4": {
+      "value": 4,
+      "type": "number"
+    },
+    "basenumbers40": {
+      "value": 40,
+      "type": "number"
+    },
+    "basenumbers44": {
+      "value": 44,
+      "type": "number"
+    },
+    "basenumbers48": {
+      "value": 48,
+      "type": "number"
+    },
+    "basenumbers6": {
+      "value": 6,
+      "type": "number"
+    },
+    "basenumbers8": {
+      "value": 8,
+      "type": "number"
+    },
+    "basefontsfont-weight-extrabold": {
+      "value": "ExtraBold",
+      "type": "string"
+    },
+    "basefontsfont-weight-regular": {
+      "value": "Regular",
+      "type": "string"
+    },
+    "basefontsprimary-font-family": {
+      "value": "Special Gothic Expanded One",
+      "type": "string"
+    },
+    "basefontssecondary-font-family": {
+      "value": "Doto",
+      "type": "string"
+    }
+  }
+}
