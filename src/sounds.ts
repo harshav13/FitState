@@ -6,9 +6,36 @@ const tickSound = new Howl({
   html5: false, // Use Web Audio API for ultra-low latency click sounds
 })
 
+const prepCountdownSound = new Howl({
+  src: ['/timerstarting.mp3'],
+  volume: 0.5,
+  html5: false,
+})
+
+export const secondTickSound = new Howl({
+  src: ['/second.mp3?v=2'],
+  volume: 0.4,
+  html5: false,
+})
+
 function createAudioContext() {
   return new (window.AudioContext || (window as any).webkitAudioContext)()
 }
+
+export function playPrepCountdown() {
+  try {
+    prepCountdownSound.stop()
+    prepCountdownSound.play()
+  } catch {}
+}
+
+export function playSecondTick() {
+  try {
+    secondTickSound.stop()
+    secondTickSound.play()
+  } catch {}
+}
+
 
 export function playTick() {
   try {

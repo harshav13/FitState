@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 import { useWorkoutStore } from '../store'
-import { playSetStart, playRestStart, playCountdown, playComplete, playBeep } from '../sounds'
+import { playSetStart, playRestStart, playCountdown, playComplete, playPrepCountdown, playSecondTick } from '../sounds'
 
 // Inline Figma SVG Icon components for dynamic currentColor support
 function ChevronLeftIcon({ className }: { className?: string }) {
@@ -196,15 +196,16 @@ export default function ActiveScreen() {
     if (prepCountdown === null) return
 
     if (prepCountdown > 0) {
-      // Play beep for 3, 2, 1
-      playBeep(880, 0.15, 0.4)
+      // Play timerstarting.mp3 when the countdown starts
+      if (prepCountdown === 3) {
+        playPrepCountdown()
+      }
       const timer = setTimeout(() => {
         setPrepCountdown(prepCountdown - 1)
       }, 1000)
       return () => clearTimeout(timer)
     } else {
       // Countdown is 0 -> GO!
-      playSetStart()
       start()
       const timer = setTimeout(() => {
         setPrepCountdown(null) // Hide countdown overlay
@@ -234,7 +235,10 @@ export default function ActiveScreen() {
 
   useEffect(() => {
     if (!isRunning || isComplete) return
-    const id = setInterval(() => tick(), 1000)
+    const id = setInterval(() => {
+      tick()
+      playSecondTick()
+    }, 1000)
     return () => clearInterval(id)
   }, [isRunning, isComplete, tick])
 
@@ -262,7 +266,7 @@ export default function ActiveScreen() {
           console.error(e)
         }
       }
-      
+
       // Fallback
       const setQuotes = [
         '“Sweat more, burn more”',
@@ -385,7 +389,7 @@ export default function ActiveScreen() {
                 <p className="font-gothic text-text-primary text-[18px] text-center px-4 leading-[23px]">
                   {motivationQuote}
                 </p>
-                <button 
+                <button
                   onClick={() => setIsKeyModalOpen(true)}
                   className="font-doto text-[10px] text-muted hover:text-text-primary transition-colors flex items-center gap-1.5 mt-1 select-none"
                 >
@@ -407,7 +411,7 @@ export default function ActiveScreen() {
                 <p className="font-gothic text-text-primary text-[18px] text-center px-4 leading-[23px]">
                   {motivationQuote}
                 </p>
-                <button 
+                <button
                   onClick={() => setIsKeyModalOpen(true)}
                   className="font-doto text-[10px] text-muted hover:text-text-primary transition-colors flex items-center gap-1.5 mt-1 select-none"
                 >
@@ -514,11 +518,10 @@ export default function ActiveScreen() {
                       key={num}
                       whileTap={{ scale: 0.95 }}
                       onClick={() => setSelectedSets(num)}
-                      className={`h-[50px] font-gothic text-[16px] flex items-center justify-center transition-all relative overflow-hidden ${
-                        active 
-                          ? 'bg-gradient-accent text-text-primary bg-texture' 
-                          : 'bg-[#0a0a0a] text-text-primary opacity-40'
-                      }`}
+                      className={`h-[50px] font-gothic text-[16px] flex items-center justify-center transition-all relative overflow-hidden ${active
+                        ? 'bg-gradient-accent text-text-primary bg-texture'
+                        : 'bg-[#0a0a0a] text-text-primary opacity-40'
+                        }`}
                     >
                       <span className="relative z-10">+{num} {num === 1 ? 'Set' : 'Sets'}</span>
                     </motion.button>
